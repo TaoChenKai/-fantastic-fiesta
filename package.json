@@ -1,0 +1,24 @@
+{
+  "name": "acrylic-platform",
+  "version": "1.0.0",
+  "description": "亚克力板定制平台 - 基于 uni-app 的跨端定制电商系统",
+  "scripts": {
+    "dev:h5": "uni",
+    "build:h5": "uni build",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "pinia": "^2.1.0"
+  },
+  "devDependencies": {
+    "sass": "^1.50.0"
+  },
+  "keywords": ["uni-app", "acrylic", "custom-printing", "uv-printing"],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

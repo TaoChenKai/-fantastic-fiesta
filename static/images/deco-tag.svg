@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40">
+  <defs>
+    <linearGradient id="tagbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F38A88"/>
+      <stop offset="100%" style="stop-color:#4FACCD"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="36" rx="18" fill="url(#tagbg)" opacity="0.85"/>
+  <text x="50" y="25" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#FFF" font-weight="bold">NEW</text>
+</svg>

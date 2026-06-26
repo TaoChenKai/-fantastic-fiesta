@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>亚克力定制工厂 - 预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #333; max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+/* 顶部导航 */
+.header { background: #1a365d; padding: 12px 16px; position: sticky; top: 0; z-index: 100; }
+.header-title { color: #fff; font-size: 20px; font-weight: bold; text-align: center; }
+
+/* Banner */
+.banner { background: linear-gradient(135deg, #1a365d 0%, #2d6a9f 100%); padding: 32px 20px; text-align: center; }
+.banner-title { color: #fff; font-size: 26px; font-weight: bold; margin-bottom: 8px; }
+.banner-sub { color: rgba(255,255,255,0.75); font-size: 14px; }
+
+/* 快捷入口 */
+.quick-actions { display: flex; gap: 12px; padding: 16px; margin-top: -20px; position: relative; z-index: 10; }
+.quick-card { flex: 1; background: #fff; border-radius: 12px; padding: 20px 16px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.15s; }
+.quick-card:hover { transform: translateY(-2px); }
+.quick-card.primary { background: #1a365d; }
+.quick-card.primary .qc-title, .quick-card.primary .qc-icon, .quick-card.primary .qc-desc { color: #fff; }
+.qc-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.qc-title { font-size: 16px; font-weight: bold; color: #333; display: block; }
+.qc-desc { font-size: 12px; color: #999; margin-top: 4px; display: block; }
+
+/* 分区 */
+.section { padding: 0 16px 16px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-title { font-size: 18px; font-weight: bold; color: #1a365d; border-left: 4px solid #1a365d; padding-left: 12px; }
+.section-more { font-size: 13px; color: #2d6a9f; cursor: pointer; }
+
+/* 模板滑动 */
+.template-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+.template-scroll::-webkit-scrollbar { display: none; }
+.template-card { min-width: 140px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 8px rgba(0,0,0,0.06); cursor: pointer; flex-shrink: 0; }
+.template-img { width: 140px; height: 140px; background: #e8f0f8; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.template-info { padding: 10px; }
+.template-name { font-size: 13px; color: #333; display: block; }
+.template-price { font-size: 15px; color: #e74c3c; font-weight: bold; }
+
+/* 工艺优势 */
+.feature-list { display: flex; flex-direction: column; gap: 8px; }
+.feature-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.feature-dot { width: 8px; height: 8px; border-radius: 50%; background: #1a365d; flex-shrink: 0; }
+.feature-text { font-size: 14px; color: #555; }
+
+/* 案例 */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.case-card { background: #fff; border-radius: 10px; overflow: hidden; cursor: pointer; }
+.case-img { width: 100%; height: 110px; background: #e8f0f8; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.case-label { font-size: 12px; color: #666; padding: 8px; text-align: center; display: block; }
+
+/* 底部导航 */
+.tabbar { position: sticky; bottom: 0; display: flex; background: #fff; border-top: 1px solid #e0e0e0; padding: 8px 0; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.tab-item { flex: 1; text-align: center; padding: 6px 0; cursor: pointer; }
+.tab-item .icon { font-size: 22px; display: block; }
+.tab-item .label { font-size: 11px; color: #999; margin-top: 2px; }
+.tab-item.active .label { color: #1a365d; font-weight: bold; }
+
+/* 弹窗：上传页 */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 200; justify-content: center; align-items: flex-end; }
+.modal-overlay.show { display: flex; }
+.modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; max-height: 90vh; overflow-y: auto; }
+.modal-handle { width: 40px; height: 4px; background: #ddd; border-radius: 2px; margin: 12px auto 0; }
+
+/* 步骤条 */
+.steps { display: flex; align-items: center; justify-content: center; padding: 20px 16px 10px; }
+.step { display: flex; flex-direction: column; align-items: center; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; text-align: center; line-height: 32px; font-size: 14px; background: #e0e0e0; color: #999; font-weight: bold; }
+.step.active .step-num { background: #1a365d; color: #fff; }
+.step-text { font-size: 11px; color: #999; margin-top: 4px; }
+.step-line { width: 50px; height: 1px; background: #e0e0e0; margin: 0 8px; margin-bottom: 22px; }
+
+/* 上传区 */
+.upload-area { padding: 0 16px; margin-bottom: 16px; }
+.upload-box { height: 200px; border: 2px dashed #ccc; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fafbfc; cursor: pointer; }
+.upload-icon { font-size: 48px; color: #1a365d; margin-bottom: 8px; }
+.upload-hint { font-size: 16px; color: #333; margin-bottom: 4px; }
+.upload-sub { font-size: 12px; color: #999; }
+
+/* 预览区 */
+.preview-area { margin: 16px; background: #1a1a2e; border-radius: 16px; padding: 30px 20px; text-align: center; }
+.acrylic-base { width: 240px; height: 240px; margin: 0 auto; position: relative; background: linear-gradient(135deg, rgba(200,220,240,0.3) 0%, rgba(255,255,255,0.1) 50%, rgba(180,200,220,0.3) 100%); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.acrylic-shine { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%); animation: shine 3s infinite; }
+@keyframes shine { 0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); } 100% { transform: translateX(100%) translateY(100%) rotate(45deg); } }
+.place-img { width: 70%; height: 70%; background: #4a90d9; border-radius: 8px; z-index: 2; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+.preview-label { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 12px; display: block; }
+
+/* 规格选择 */
+.spec-panel { margin: 12px 16px; background: #fff; border-radius: 12px; padding: 16px; }
+.spec-title { font-size: 16px; font-weight: bold; color: #333; margin-bottom: 12px; display: block; }
+.spec-row { margin-bottom: 14px; }
+.spec-label { font-size: 13px; color: #666; margin-bottom: 8px; display: block; }
+.spec-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.spec-option { padding: 8px 16px; border-radius: 6px; border: 2px solid #e0e0e0; font-size: 13px; color: #666; cursor: pointer; transition: all 0.2s; }
+.spec-option:hover { border-color: #1a365d; }
+.spec-option.selected { border-color: #1a365d; background: #1a365d; color: #fff; }
+
+/* 数量 */
+.qty-control { display: flex; align-items: center; gap: 14px; }
+.qty-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #e0e0e0; background: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.qty-value { font-size: 20px; font-weight: bold; min-width: 36px; text-align: center; }
+
+/* 报价按钮 */
+.price-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #fff; border-top: 1px solid #e0e0e0; position: sticky; bottom: 0; }
+.price-info { display: flex; flex-direction: column; }
+.price-label { font-size: 12px; color: #999; }
+.price-value { font-size: 24px; color: #e74c3c; font-weight: bold; }
+.order-btn { background: #1a365d; color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 16px; cursor: pointer; }
+.order-btn:hover { background: #2d6a9f; }
+
+/* 按钮 */
+.btn-close { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.3); color: #fff; border: none; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+#pageIndex { display: block; }
+#pageUpload { display: none; }
+#pageUpload.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 首页 ==================== -->
+<div id="pageIndex">
+  <div class="header"><div class="header-title">亚克力定制工厂</div></div>
+  <div class="banner">
+    <div class="banner-title">亚克力 UV 定制印刷</div>
+    <div class="banner-sub">上传设计图 · 实时预览效果 · 一键下单生产</div>
+  </div>
+  <div class="quick-actions">
+    <div class="quick-card primary" onclick="openUpload()">
+      <span class="qc-icon">+</span>
+      <span class="qc-title">开始定制</span>
+      <span class="qc-desc">上传图片立即预览</span>
+    </div>
+    <div class="quick-card">
+      <span class="qc-icon">📦</span>
+      <span class="qc-title">我的订单</span>
+      <span class="qc-desc">查看生产进度</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">产品规格模板</span>
+      <span class="section-more">查看全部 →</span>
+    </div>
+    <div class="template-scroll">
+      <div class="template-card" onclick="openUpload()"><div class="template-img">⭕</div><div class="template-info"><span class="template-name">圆形立牌</span><span class="template-price">¥15 起</span></div></div>
+      <div class="template-card" onclick="openUpload()"><div class="template-img">⬜</div><div class="template-info"><span class="template-name">方形标牌</span><span class="template-price">¥20 起</span></div></div>
+      <div class="template-card" onclick="openUpload()"><div class="template-img">⭐</div><div class="template-info"><span class="template-name">异形装饰板</span><span class="template-price">¥30 起</span></div></div>
+      <div class="template-card" onclick="openUpload()"><div class="template-img">🏆</div><div class="template-info"><span class="template-name">潮玩底座</span><span class="template-price">¥25 起</span></div></div>
+      <div class="template-card" onclick="openUpload()"><div class="template-img">🏅</div><div class="template-info"><span class="template-name">纪念牌</span><span class="template-price">¥35 起</span></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-title">UV 印刷工艺优势</span></div>
+    <div class="feature-list">
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">高精度 UV 平板打印，色彩鲜艳不褪色</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">支持 1mm-20mm 多种厚度亚克力板</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">白墨打底工艺，深色板材色彩依然饱满</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">耐磨耐刮，户外使用可达 3-5 年</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">小批量也接单，1 件起订无最低量限制</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">打样 1-3 天出样，大货 5-10 天交付</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-title">客户案例</span></div>
+    <div class="case-grid">
+      <div class="case-card"><div class="case-img">🎨</div><span class="case-label">潮玩品牌定制立牌</span></div>
+      <div class="case-card"><div class="case-img">🏢</div><span class="case-label">企业纪念标牌</span></div>
+      <div class="case-card"><div class="case-img">🎪</div><span class="case-label">活动主题装饰板</span></div>
+      <div class="case-card"><div class="case-img">🎁</div><span class="case-label">个人定制纪念品</span></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab-item active"><span class="icon">🏠</span><span class="label">首页</span></div>
+    <div class="tab-item" onclick="openUpload()"><span class="icon">✏️</span><span class="label">定制</span></div>
+    <div class="tab-item"><span class="icon">👤</span><span class="label">我的</span></div>
+  </div>
+</div>
+
+<!-- ==================== 上传+预览页 ==================== -->
+<div id="pageUpload">
+  <div class="header">
+    <button class="btn-close" onclick="closeUpload()">✕</button>
+    <div class="header-title">开始定制</div>
+  </div>
+
+  <div class="steps">
+    <div class="step active"><div class="step-num">1</div><span class="step-text">上传图片</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="step2"><div class="step-num">2</div><span class="step-text">预览效果</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="step3"><div class="step-num">3</div><span class="step-text">确认下单</span></div>
+  </div>
+
+  <!-- 上传区 -->
+  <div class="upload-area" id="uploadSection">
+    <div class="upload-box" onclick="simulateUpload()">
+      <span class="upload-icon">+</span>
+      <span class="upload-hint">点击上传设计图</span>
+      <span class="upload-sub">支持 JPG / PNG / PSD / AI 格式</span>
+    </div>
+  </div>
+
+  <!-- 预览区（初始隐藏） -->
+  <div id="previewSection" style="display:none;">
+    <div class="preview-area">
+      <div class="acrylic-base">
+        <div class="acrylic-shine"></div>
+        <div class="place-img" id="designPreview">你的设计图</div>
+      </div>
+      <span class="preview-label">UV 印刷效果预览（亚克力板）</span>
+    </div>
+
+    <div class="spec-panel">
+      <span class="spec-title">选择产品规格</span>
+
+      <div class="spec-row">
+        <span class="spec-label">形状</span>
+        <div class="spec-options" id="shapeOptions">
+          <div class="spec-option selected" data-value="round" onclick="selectOption(this,'shapeOptions')">圆形</div>
+          <div class="spec-option" data-value="square" onclick="selectOption(this,'shapeOptions')">方形</div>
+          <div class="spec-option" data-value="custom" onclick="selectOption(this,'shapeOptions')">异形</div>
+        </div>
+      </div>
+
+      <div class="spec-row">
+        <span class="spec-label">尺寸</span>
+        <div class="spec-options" id="sizeOptions">
+          <div class="spec-option selected" data-value="10cm" onclick="selectOption(this,'sizeOptions')">10cm</div>
+          <div class="spec-option" data-value="15cm" onclick="selectOption(this,'sizeOptions')">15cm</div>
+          <div class="spec-option" data-value="20cm" onclick="selectOption(this,'sizeOptions')">20cm</div>
+          <div class="spec-option" data-value="30cm" onclick="selectOption(this,'sizeOptions')">30cm</div>
+        </div>
+      </div>
+
+      <div class="spec-row">
+        <span class="spec-label">厚度</span>
+        <div class="spec-options" id="thickOptions">
+          <div class="spec-option" data-value="2mm" onclick="selectOption(this,'thickOptions')">2mm</div>
+          <div class="spec-option selected" data-value="3mm" onclick="selectOption(this,'thickOptions')">3mm</div>
+          <div class="spec-option" data-value="5mm" onclick="selectOption(this,'thickOptions')">5mm</div>
+          <div class="spec-option" data-value="8mm" onclick="selectOption(this,'thickOptions')">8mm</div>
+        </div>
+      </div>
+
+      <div class="spec-row">
+        <span class="spec-label">数量</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-value" id="qtyDisplay">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="price-bar" id="priceBar" style="display:none;">
+    <div class="price-info">
+      <span class="price-label">预估总价</span>
+      <span class="price-value" id="totalPrice">¥15.00</span>
+    </div>
+    <button class="order-btn" onclick="submitOrder()">立即下单</button>
+  </div>
+</div>
+
+<script>
+// 页面切换
+function openUpload() {
+  document.getElementById('pageIndex').style.display = 'none';
+  document.getElementById('pageUpload').classList.add('show');
+  document.getElementById('pageUpload').style.display = 'block';
+}
+function closeUpload() {
+  document.getElementById('pageUpload').style.display = 'none';
+  document.getElementById('pageIndex').style.display = 'block';
+  document.getElementById('previewSection').style.display = 'none';
+  document.getElementById('uploadSection').style.display = 'block';
+  document.getElementById('priceBar').style.display = 'none';
+  document.getElementById('step2').classList.remove('active');
+  document.getElementById('step3').classList.remove('active');
+  qty = 1;
+  document.getElementById('qtyDisplay').textContent = '1';
+  updatePrice();
+}
+
+// 模拟上传
+function simulateUpload() {
+  document.getElementById('uploadSection').style.display = 'none';
+  document.getElementById('previewSection').style.display = 'block';
+  document.getElementById('priceBar').style.display = 'flex';
+  document.getElementById('step2').classList.add('active');
+  document.getElementById('step3').classList.add('active');
+  document.getElementById('designPreview').textContent = '设计图已加载 ✓';
+  updatePrice();
+}
+
+// 规格选择
+function selectOption(el, groupId) {
+  document.querySelectorAll('#' + groupId + ' .spec-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  updatePrice();
+}
+
+// 数量
+let qty = 1;
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qtyDisplay').textContent = qty;
+  updatePrice();
+}
+
+// 价格计算
+const priceMap = {
+  'round-10cm-2mm':12,'round-10cm-3mm':15,'round-10cm-5mm':20,
+  'round-15cm-2mm':18,'round-15cm-3mm':22,'round-15cm-5mm':30,
+  'round-20cm-2mm':28,'round-20cm-3mm':35,'round-20cm-5mm':48,
+  'square-10cm-2mm':15,'square-10cm-3mm':18,'square-10cm-5mm':25,
+  'square-15cm-2mm':22,'square-15cm-3mm':28,'square-15cm-5mm':38,
+  'square-20cm-2mm':35,'square-20cm-3mm':45,'square-20cm-5mm':60,
+  'custom-10cm-2mm':20,'custom-10cm-3mm':25,'custom-10cm-5mm':35,
+  'custom-15cm-2mm':30,'custom-15cm-3mm':38,'custom-15cm-5mm':52,
+  'custom-20cm-2mm':48,'custom-20cm-3mm':60,'custom-20cm-5mm':80,
+};
+function getSelected(groupId) {
+  const el = document.querySelector('#' + groupId + ' .spec-option.selected');
+  return el ? el.dataset.value : '';
+}
+function updatePrice() {
+  const shape = getSelected('shapeOptions');
+  const size = getSelected('sizeOptions');
+  const thick = getSelected('thickOptions');
+  const key = shape + '-' + size + '-' + thick;
+  const unit = priceMap[key] || 25;
+  const total = unit * qty;
+  document.getElementById('totalPrice').textContent = '¥' + total.toFixed(2);
+}
+
+// 提交订单
+function submitOrder() {
+  alert('订单已提交！\n\n总价：' + document.getElementById('totalPrice').textContent + '\n\n（此为演示效果，实际需连接后端服务）');
+  closeUpload();
+}
+
+// 初始化
+updatePrice();
+</script>
+
+</body>
+</html>
